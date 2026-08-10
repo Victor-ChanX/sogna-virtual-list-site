@@ -1,0 +1,24 @@
+{
+  "name": "sogna-virtual-list-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bilingual documentation site and live demos for sogna-virtual-list.",
+  "scripts": {
+    "dev": "next dev -p 5184",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sogna-virtual-list": "file:../sogna-virtual-list"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}
