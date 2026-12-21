@@ -1,38 +1,51 @@
 /*
- * Material Design 3 color roles, generated with Google's
- * @material/material-color-utilities (SchemeTonalSpot, seed #4F6BED).
+ * Color: the "mint mambo" palette (薄荷曼波) — the cool greens and blues of
+ * Nature-style figures — mapped onto Material Design 3 color roles.
+ *
+ * Swatches are used as given wherever they carry no text. Where text sits on
+ * a color, a role may use a slightly deeper tone of a swatch so the pair meets
+ * WCAG AA (4.5:1). Every such pair was checked; see README, "Color".
+ *
  * Shape and type follow the M3 scales; the typeface follows Apple's HIG
- * guidance to use the platform's system font (SF Pro on Apple devices,
- * Roboto on Android, Segoe UI on Windows).
+ * guidance to use the platform's system font.
  */
 
 :root {
   color-scheme: light;
 
-  --md-primary: #505b92;
+  /* Blue: actions, links, your own messages.
+     #2D6E9E is #367DB0 deepened for 5.5:1 with white text. */
+  --md-primary: #2d6e9e;
   --md-on-primary: #ffffff;
-  --md-primary-container: #dee1ff;
-  --md-on-primary-container: #384379;
-  --md-secondary: #5a5d72;
+  --md-primary-container: #dbf1fa;
+  --md-on-primary-container: #04579b;
+
+  /* Mint green: selection and grouping (the active nav item, pinned days). */
+  --md-secondary: #3d9f3c;
   --md-on-secondary: #ffffff;
-  --md-secondary-container: #dfe1f9;
-  --md-on-secondary-container: #434659;
-  --md-tertiary: #76546e;
-  --md-tertiary-container: #ffd7f2;
-  --md-on-tertiary-container: #5c3c55;
+  --md-secondary-container: #ceefcc;
+  --md-on-secondary-container: #0e600f;
+
+  /* Aqua: the reader's place, and nothing else. */
+  --md-tertiary: #3492b2;
+  --md-tertiary-container: #aceefe;
+  --md-on-tertiary-container: #04579b;
+
   --md-error: #ba1a1a;
-  --md-surface: #fbf8ff;
+
+  /* Surfaces: ice-blue frame, near-white content, mint-white panels. */
+  --md-surface: #fafdfd;
   --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #f5f2fa;
-  --md-surface-container: #efedf4;
-  --md-surface-container-high: #e9e7ef;
-  --md-surface-container-highest: #e3e1e9;
-  --md-on-surface: #1b1b21;
-  --md-on-surface-variant: #46464f;
-  --md-outline: #767680;
-  --md-outline-variant: #c6c5d0;
-  --md-inverse-surface: #303036;
-  --md-inverse-on-surface: #f2f0f7;
+  --md-surface-container-low: #f3fbf2;
+  --md-surface-container: #dff3f8;
+  --md-surface-container-high: #e9f7e5;
+  --md-surface-container-highest: #d8e5f7;
+  --md-on-surface: #13293d;
+  --md-on-surface-variant: #3e5868;
+  --md-outline: #6f8c99;
+  --md-outline-variant: #bad2e1;
+  --md-inverse-surface: #13293d;
+  --md-inverse-on-surface: #e9f7e5;
   --md-scrim: #000000;
 
   /* M3 shape scale */
@@ -68,48 +81,55 @@
   --app-bar: 64px;
   --drawer: 288px;
 
-  /* sugar-high syntax colors, mapped to color roles */
-  --sh-class: var(--md-tertiary);
+  /* sugar-high syntax colors, from the same palette (all ≥ 4.5:1 on the
+     code background) */
+  --sh-class: #1f6e8a;
   --sh-identifier: var(--md-on-surface);
   --sh-sign: var(--md-on-surface-variant);
   --sh-property: var(--md-primary);
   --sh-entity: var(--md-primary);
   --sh-jsxliterals: var(--md-on-surface);
-  --sh-string: #0b6e4f;
-  --sh-keyword: #a4316a;
-  --sh-comment: var(--md-outline);
+  --sh-string: #0e600f;
+  --sh-keyword: #04579b;
+  --sh-comment: #52707d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --md-primary: #b9c3ff;
-    --md-on-primary: #212c61;
-    --md-primary-container: #384379;
-    --md-on-primary-container: #dee1ff;
-    --md-secondary: #c3c5dd;
-    --md-on-secondary: #2c2f42;
-    --md-secondary-container: #434659;
-    --md-on-secondary-container: #dfe1f9;
-    --md-tertiary: #e5bad8;
-    --md-tertiary-container: #5c3c55;
-    --md-on-tertiary-container: #ffd7f2;
-    --md-error: #ffb4ab;
-    --md-surface: #121318;
-    --md-surface-container-lowest: #0d0e13;
-    --md-surface-container-low: #1b1b21;
-    --md-surface-container: #1f1f25;
-    --md-surface-container-high: #292a2f;
-    --md-surface-container-highest: #34343a;
-    --md-on-surface: #e3e1e9;
-    --md-on-surface-variant: #c6c5d0;
-    --md-outline: #90909a;
-    --md-outline-variant: #46464f;
-    --md-inverse-surface: #e3e1e9;
-    --md-inverse-on-surface: #303036;
+    --md-primary: #72c2ff;
+    --md-on-primary: #04304f;
+    --md-primary-container: #04579b;
+    --md-on-primary-container: #d6f6ff;
 
-    --sh-string: #7fd8b4;
-    --sh-keyword: #ffafd1;
+    --md-secondary: #53bd7d;
+    --md-on-secondary: #04301a;
+    --md-secondary-container: #1e5b3a;
+    --md-on-secondary-container: #ceefcc;
+
+    --md-tertiary: #6fc8ca;
+    --md-tertiary-container: #0e4f63;
+    --md-on-tertiary-container: #aceefe;
+
+    --md-error: #ffb4ab;
+
+    --md-surface: #0b1d24;
+    --md-surface-container-lowest: #071419;
+    --md-surface-container-low: #0f2028;
+    --md-surface-container: #10262e;
+    --md-surface-container-high: #18323c;
+    --md-surface-container-highest: #213e49;
+    --md-on-surface: #e3f2f5;
+    --md-on-surface-variant: #b4cbd3;
+    --md-outline: #7a97a2;
+    --md-outline-variant: #2a4650;
+    --md-inverse-surface: #e3f2f5;
+    --md-inverse-on-surface: #13293d;
+
+    --sh-class: #6fc8ca;
+    --sh-string: #a1e7b8;
+    --sh-keyword: #72c2ff;
+    --sh-comment: #8aa6b0;
   }
 }
