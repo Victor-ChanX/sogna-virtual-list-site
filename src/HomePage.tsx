@@ -117,8 +117,8 @@ export function HomePage({ lang }: { lang: Lang }) {
         <InstallLine lang={lang} />
         <p className="hero-facts">
           {tt(
-            `MIT licensed. React 18 and 19. 8.7 kB gzipped. Version ${LIBRARY_VERSION}.`,
-            `MIT 许可。支持 React 18 与 19。gzip 后 8.7 kB。当前版本 ${LIBRARY_VERSION}。`,
+            `MIT licensed. React 18 and 19. 9.0 kB gzipped. Version ${LIBRARY_VERSION}.`,
+            `MIT 许可。支持 React 18 与 19。gzip 后 9.0 kB。当前版本 ${LIBRARY_VERSION}。`,
           )}
         </p>
         <div className="hero-demo">

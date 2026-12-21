@@ -37,7 +37,7 @@ const COMPARISON: { label: Text; cells: Cell[] }[] = [
     label: ["Grids, tables, horizontal", "网格、表格、横向"],
     cells: [["No", "不支持"], ["All three", "都支持"], "—", ["All three", "都支持"], ["Grid, horizontal", "网格、横向"], ["Grid", "网格"]],
   },
-  { label: ["Size, min + gzip", "体积（压缩 + gzip）"], cells: ["8.7 kB", "21.2 kB", "27.2 kB", "13.1 kB", "4.1 kB", "6.9 kB"] },
+  { label: ["Size, min + gzip", "体积（压缩 + gzip）"], cells: ["9.0 kB", "21.2 kB", "27.2 kB", "13.1 kB", "4.1 kB", "6.9 kB"] },
 ];
 
 export function ComparisonTable({ lang }: { lang: Lang }) {

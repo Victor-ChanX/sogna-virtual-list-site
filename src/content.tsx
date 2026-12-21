@@ -192,8 +192,8 @@ export const PAGES: PageDef[] = [
         <p>
           {prose(
             lang,
-            "React 18 or 19 is required. The package has no other runtime dependencies and is 8.7 kB minified and gzipped.",
-            "需要 React 18 或 19。除此之外没有其他运行时依赖，压缩并 gzip 后为 8.7 kB。",
+            "React 18 or 19 is required. The package has no other runtime dependencies and is 9.0 kB minified and gzipped.",
+            "需要 React 18 或 19。除此之外没有其他运行时依赖，压缩并 gzip 后为 9.0 kB。",
           )}
         </p>
         <h2>{prose(lang, "Quick start", "快速开始")}</h2>
@@ -268,8 +268,8 @@ export const PAGES: PageDef[] = [
           <li>
             {prose(
               lang,
-              "It is young: 0.x, one maintainer. react-virtuoso and TanStack Virtual have years of reports from many applications; this library has been used in its maintainer's own projects, a much smaller sample.",
-              "它还很年轻：版本 0.x，只有一位维护者。react-virtuoso 和 TanStack Virtual 经历了多年、大量应用的反馈；这个库只在维护者自己的项目中用过，样本要小得多。",
+              "It is young: 1.0 is recent, and there is one maintainer. react-virtuoso and TanStack Virtual have years of reports from many applications; this library has been used in its maintainer's own projects, a much smaller sample.",
+              "它还很年轻：1.0 刚发布不久，只有一位维护者。react-virtuoso 和 TanStack Virtual 经历了多年、大量应用的反馈；这个库只在维护者自己的项目中用过，样本要小得多。",
             )}
           </li>
           <li>
@@ -282,8 +282,8 @@ export const PAGES: PageDef[] = [
           <li>
             {prose(
               lang,
-              "Mobile browsers have no automated tests yet. The suite runs in desktop Chromium, Firefox and WebKit; touch and momentum scrolling on iOS Safari and Android Chrome are not covered. TanStack Virtual's core includes a module for iOS gestures.",
-              "移动端浏览器还没有自动化测试。测试套件运行在桌面版 Chromium、Firefox 和 WebKit 中，iOS Safari 和 Android Chrome 上的触摸与惯性滚动没有覆盖。作为对比，TanStack Virtual 的核心包里带有处理 iOS 手势的模块。",
+              "Mobile coverage is emulated, not on real devices. Besides the desktop suite, a phone suite runs in Pixel 7 and iPhone 15 profiles (touch input, phone viewports, pixel densities of 2.625 and 3), including real touch flings with momentum in Chromium. iOS Safari's own momentum scrolling, rubber-band overscroll and collapsing toolbar are not covered by automated tests. TanStack Virtual's core includes a module for iOS gestures.",
+              "移动端测试是模拟的，不是真机。除桌面测试外，还有一套手机测试运行在 Pixel 7 和 iPhone 15 的设备配置下（触摸输入、手机视口、2.625 与 3 倍像素密度），并在 Chromium 中用带惯性的真实触摸滑动做测试。iOS Safari 自身的惯性滚动、边缘橡皮筋回弹和会收起的工具栏，目前没有自动化测试覆盖。作为对比，TanStack Virtual 的核心包里带有处理 iOS 手势的模块。",
             )}
           </li>
           <li>{prose(lang, "It is not the smallest: virtua and react-window are smaller.", "它不是最小的：virtua 和 react-window 更小。")}</li>
@@ -353,8 +353,8 @@ export const PAGES: PageDef[] = [
         <p>
           {prose(
             lang,
-            "Bundle size: each library was installed from npm (react-virtuoso 4.18.27, Virtuoso Message List 1.25.4, TanStack Virtual 3.15.4, virtua 0.56.1, react-window 2.5.7, sogna-virtual-list 0.4.1), and its main entry was bundled alone with esbuild — minified, ESM, React excluded — then gzipped at level 9. Your bundler and the parts you import will change the numbers; the ratios are what matter.",
-            "打包体积：每个库都从 npm 安装（react-virtuoso 4.18.27、Virtuoso Message List 1.25.4、TanStack Virtual 3.15.4、virtua 0.56.1、react-window 2.5.7、sogna-virtual-list 0.4.1），单独用 esbuild 打包主入口——压缩、ESM、不含 React——再以 9 级 gzip 压缩。你的打包工具和实际导入的部分会让数字有所不同，重要的是它们之间的比例。",
+            "Bundle size: each library was installed from npm (react-virtuoso 4.18.27, Virtuoso Message List 1.25.4, TanStack Virtual 3.15.4, virtua 0.56.1, react-window 2.5.7, sogna-virtual-list 1.0.0), and its main entry was bundled alone with esbuild — minified, ESM, React excluded — then gzipped at level 9. Your bundler and the parts you import will change the numbers; the ratios are what matter.",
+            "打包体积：每个库都从 npm 安装（react-virtuoso 4.18.27、Virtuoso Message List 1.25.4、TanStack Virtual 3.15.4、virtua 0.56.1、react-window 2.5.7、sogna-virtual-list 1.0.0），单独用 esbuild 打包主入口——压缩、ESM、不含 React——再以 9 级 gzip 压缩。你的打包工具和实际导入的部分会让数字有所不同，重要的是它们之间的比例。",
           )}
         </p>
         <p>
