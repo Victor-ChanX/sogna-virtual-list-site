@@ -6,6 +6,7 @@ import { BrandMark, MenuIcon, OpenInNewIcon } from "./components/Icons";
 import { PAGES, SECTIONS, pageByPath, type PageDef } from "./content";
 import { CHANGELOG_URL, GITHUB_URL, pathFor, pick, t, type Lang } from "./lib/i18n";
 import { LIBRARY_VERSION } from "./lib/library";
+import { notFoundMeta, pageMeta } from "./lib/meta";
 
 // The API page carries the README and a markdown renderer; load it only there.
 const ApiPage = lazy(() => import("./ApiPage").then((module) => ({ default: module.ApiPage })));
@@ -191,12 +192,9 @@ function Site({ lang }: { lang: Lang }) {
   // Language, title, and scroll position follow the route.
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = isHome
-      ? `sogna-virtual-list — ${t(lang, "the React virtual list for chat", "为聊天打造的 React 虚拟列表")}`
-      : page
-        ? `${pick(lang, page.title)} — sogna-virtual-list`
-        : "sogna-virtual-list";
-  }, [isHome, lang, page]);
+    // The same titles the prerendered pages carry, for client-side navigation.
+    document.title = (pageMeta(lang, path) ?? notFoundMeta(lang)).title;
+  }, [lang, path]);
 
   useEffect(() => {
     window.scrollTo(0, 0);

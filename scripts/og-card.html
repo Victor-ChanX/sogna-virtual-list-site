@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  The 1200 × 630 share card (public/og-en.png, public/og-zh.png).
+  Regenerate with: node scripts/og-card.mjs (see that file for setup).
+  ?lang=zh renders the Chinese card.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        background: #f5f7f6;
+        color: #111417;
+        font-family: "Geist", "PingFang SC", "Hiragino Sans GB", sans-serif;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 56px;
+        padding: 72px 72px 64px 80px;
+      }
+      .left { display: flex; flex-direction: column; }
+      .name { font-family: "Geist Mono", monospace; font-size: 26px; color: #474d53; }
+      h1 { margin-top: 48px; font-size: 72px; line-height: 0.98; font-weight: 600; letter-spacing: -0.05em; }
+      .zh h1 { font-size: 60px; line-height: 1.16; letter-spacing: -0.01em; }
+      .lede { margin-top: auto; font-size: 25px; line-height: 1.4; color: #474d53; max-width: 580px; }
+      .zh .lede { font-size: 26px; line-height: 1.55; }
+
+      .chat {
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 1px 2px rgb(17 20 23 / 0.05), 0 24px 48px -16px rgb(17 20 23 / 0.16);
+        padding: 28px 24px;
+        display: flex; flex-direction: column; gap: 14px;
+        overflow: hidden;
+        align-self: center;
+      }
+      .msg { border-radius: 18px; padding: 14px 18px; font-size: 20px; line-height: 1.35; max-width: 86%; }
+      .reply { background: #e9f7e5; color: #13293d; align-self: flex-start; }
+      .mine { background: #2d6e9e; color: #fff; align-self: flex-end; }
+      .faded { opacity: 0.4; }
+      .place { box-shadow: 0 0 0 3px #3492b2; position: relative; }
+      .bar { height: 12px; border-radius: 6px; background: rgb(19 41 61 / 0.16); margin-top: 8px; }
+      .tag {
+        align-self: flex-start; margin-top: 2px;
+        font-family: "Geist Mono", monospace; font-size: 17px;
+        background: #aceefe; color: #13293d; border-radius: 999px; padding: 6px 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left">
+      <p class="name">sogna-virtual-list</p>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="chat">
+      <div class="msg reply faded"><div class="bar" style="width: 220px"></div><div class="bar" style="width: 160px"></div></div>
+      <div class="msg mine faded" id="q1"></div>
+      <div class="msg reply place" id="read"></div>
+      <span class="tag" id="tag"></span>
+      <div class="msg mine" id="q2"></div>
+      <div class="msg reply"><div class="bar" style="width: 240px"></div><div class="bar" style="width: 120px"></div></div>
+    </div>
+    <script>
+      const zh = new URLSearchParams(location.search).get("lang") === "zh";
+      const copy = zh
+        ? {
+            title: "聊天在动，<br>你读到的地方不动。",
+            lede: "为聊天和 AI 对话打造的 React 虚拟列表。回复流入、历史加载、旧消息删除时，正在读的消息停在原处。",
+            q1: "能讲讲虚拟列表吗？",
+            read: "当然。只渲染视口附近的条目……",
+            tag: "移动 0 px",
+            q2: "历史在上面加载时呢？",
+          }
+        : {
+            title: "The chat moves.<br>Your place doesn’t.",
+            lede: "A React virtual list for chat and AI conversations. Replies stream in, history loads above, and the message being read stays where it is.",
+            q1: "How does virtualization work?",
+            read: "Only the rows near the viewport are rendered…",
+            tag: "moved 0 px",
+            q2: "And when history loads above?",
+          };
+      if (zh) document.body.classList.add("zh");
+      for (const [id, value] of Object.entries(copy)) document.getElementById(id).innerHTML = value;
+    </script>
+  </body>
+</html>

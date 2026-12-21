@@ -78,22 +78,60 @@ npm run preview    # serve dist/ at http://localhost:5185
 ```
 src/
 ├── main.tsx, App.tsx   → router, floating navigation, sidebar, pager
+├── entry-server.tsx    → renders a page to HTML, used only by the build
 ├── HomePage.tsx        → the home page
 ├── comparison.tsx      → the comparison tables, shared by the home and compare pages
 ├── content.tsx         → every documentation page: sections, titles, text, code
 ├── ApiPage.tsx         → README → HTML (marked + sugar-high), loaded on demand
 ├── components/         → ChatDemo, the other demos, Example frame, CodeBlock
-├── lib/                → conversation data, i18n helpers, library version
+├── lib/                → conversation data, i18n helpers, library version,
+│                         site URL, per-page metadata (meta.ts)
 └── styles/             → tokens.css (interface + palette), app.css
+scripts/
+├── prerender.mjs       → writes every page, 404.html, sitemap, robots, llms.txt
+└── og-card.html, .mjs  → the share cards in public/og-en.png and og-zh.png
 ```
+
+## Search engines and AI
+
+Most crawlers, and nearly all AI crawlers, read HTML without running
+JavaScript. So `npm run build` prerenders the site:
+
+1. Vite builds the client into `dist/`.
+2. Vite builds `src/entry-server.tsx` for Node.
+3. `scripts/prerender.mjs` renders all 26 pages (13 pages, English and
+   Chinese) to `dist/<path>/index.html`, then hydrates them in the browser.
+
+Each page gets its own:
+
+- `<html lang>`, title and description
+- canonical URL, and `hreflang` links to its other language
+- Open Graph and Twitter card tags, with the share card for its language
+
+The home pages also carry schema.org `SoftwareSourceCode` data. The build
+also writes:
+
+| File | For |
+| --- | --- |
+| `sitemap.xml` | Every page, with its other-language version |
+| `robots.txt` | Allows every crawler and points to the sitemap |
+| `llms.txt` | A short index for AI assistants ([llmstxt.org](https://llmstxt.org/)) |
+| `llms-full.txt` | The package README in one file |
+| `404.html` | The not-found page, rendered in the browser for the real URL |
+
+Page URLs end in a slash (`/docs/`), matching the files.
+
+Absolute URLs use `https://sogna.dev`. If the site is published somewhere
+else, set `VITE_SITE_URL` at build time, e.g.
+`VITE_SITE_URL=https://example.pages.dev npm run build`.
 
 ## Deploy
 
-The build is a static single-page app in `dist/`. Every route is rendered on
-the client, so the host has to serve `index.html` for unknown paths.
-Cloudflare Pages does this automatically when the build contains no
-`404.html`:
+The build is static files in `dist/`: one HTML file per page, plus
+`404.html` for unknown paths. Cloudflare Pages serves `<path>/index.html`
+and answers unknown paths with `404.html` and a 404 status:
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- Environment variable: `NODE_VERSION=22`
+- Environment variables: `NODE_VERSION=22`, and `VITE_SITE_URL` if the
+  site is not at `https://sogna.dev`

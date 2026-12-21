@@ -13,11 +13,13 @@ export function pick(lang: Lang, text: Text): string {
 }
 
 /** The site path of a page in a language. English lives at the root,
- * Chinese under /zh. */
+ * Chinese under /zh. Paths end in a slash, matching the prerendered
+ * `<path>/index.html` files the host serves. */
 export function pathFor(lang: Lang, path: string): string {
-  const clean = path.replace(/^\/+/, "");
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  const prefix = lang === "zh" ? "/zh/" : "/";
 
-  return lang === "zh" ? `/zh/${clean}` : `/${clean}`;
+  return clean ? `${prefix}${clean}/` : prefix;
 }
 
 const REPO = "https://github.com/Victor-ChanX/sogna-virtual-list";
