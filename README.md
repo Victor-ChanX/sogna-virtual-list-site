@@ -133,6 +133,8 @@ static assets (no Worker code runs). The configuration is `wrangler.jsonc`:
 - `dist/` is uploaded as is: one HTML file per page.
 - `/docs` redirects to `/docs/`; unknown paths get `404.html` with a 404
   status.
+- `public/_headers` sets the security headers (HSTS, a content security
+  policy, no framing) and caches the hashed files in `assets/` for a year.
 - `sogna.dev` is the custom domain; the `workers.dev` address and preview
   URLs are off, so search engines see one copy of the site.
 

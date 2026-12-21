@@ -35,6 +35,10 @@ for (const path of server.PAGE_PATHS) {
     const meta = server.pageMeta(lang, path);
     const html = await server.render(url);
 
+    if (/<script(?![^>]*\b(src|type="application\/ld\+json")\b)/.test(html) || html.includes('<template id="B:')) {
+      throw new Error(`${url} has an inline script or a hidden boundary; the content security policy in public/_headers would block it.`);
+    }
+
     write(`${url.slice(1)}index.html`, page(meta, html, url));
     pages += 1;
   }
