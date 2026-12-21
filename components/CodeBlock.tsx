@@ -4,11 +4,23 @@ import { useState } from "react";
 
 import { t, type Lang } from "@/lib/i18n";
 
-export function CodeBlock({ code, lang }: { code: string; lang: Lang }) {
+export function CodeBlock({
+  code,
+  lang,
+  compact = false,
+}: {
+  code: string;
+  lang: Lang;
+  /** A single command line, such as the install command. */
+  compact?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
 
   return (
-    <div className="codeblock">
+    <div className={compact ? "codeblock compact" : "codeblock"}>
+      <pre>
+        <code>{code}</code>
+      </pre>
       <button
         type="button"
         className="copy"
@@ -21,9 +33,6 @@ export function CodeBlock({ code, lang }: { code: string; lang: Lang }) {
       >
         {copied ? t(lang, "Copied", "已复制") : t(lang, "Copy", "复制")}
       </button>
-      <pre>
-        <code>{code}</code>
-      </pre>
     </div>
   );
 }

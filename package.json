@@ -13,12 +13,17 @@
     "next": "^15.5.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "sogna-virtual-list": "file:../sogna-virtual-list"
+    "sogna-virtual-list": "^0.4.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    }
   }
 }

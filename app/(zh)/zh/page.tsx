@@ -1,5 +1,5 @@
-import { DocsPage } from "@/components/DocsPage";
+import { HomePage } from "@/components/HomePage";
 
 export default function Page() {
-  return <DocsPage lang="zh" />;
+  return <HomePage lang="zh" />;
 }

@@ -1,22 +1,25 @@
 import Link from "next/link";
 
+import { sans } from "@/lib/fonts";
+
 import "./globals.css";
 
 /**
- * With multiple root layouts (one per language) Next has no layout to fall
- * back on for the 404 page, so this one carries its own html/body shell.
+ * With one root layout per language, Next has no layout to fall back on for
+ * the 404 page, so this one carries its own html/body shell.
  */
 export default function NotFound() {
   return (
-    <html lang="en">
+    <html lang="en" className={sans.variable}>
       <body>
-        <main className="content" style={{ maxWidth: 640, margin: "0 auto" }}>
-          <h1 style={{ marginBottom: 8 }}>404</h1>
-          <p style={{ color: "var(--text-soft)" }}>
-            This page does not exist. / 页面不存在。
-          </p>
+        <main className="not-found">
+          <h1>This page does not exist.</h1>
+          <p lang="zh-CN">页面不存在。</p>
           <p>
-            <Link href="/">Documentation</Link> · <Link href="/zh/">中文文档</Link>
+            <Link href="/">Go to the demo</Link>
+            <Link href="/zh/" lang="zh-CN">
+              前往演示
+            </Link>
           </p>
         </main>
       </body>
