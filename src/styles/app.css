@@ -174,7 +174,7 @@ code {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-right: var(--sp-3);
+  margin-right: var(--sp-1);
   color: var(--ink);
   text-decoration: none;
   font-size: 15px;
@@ -187,6 +187,28 @@ code {
   flex: none;
   width: 26px;
   height: 26px;
+}
+
+/* The version the site runs, read from the installed package; it opens the
+   changelog. */
+.version-chip {
+  flex: none;
+  margin-right: var(--sp-2);
+  padding: 2px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: var(--panel-sunken);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-chip:hover {
+  color: var(--ink);
+  border-color: var(--hairline-strong);
 }
 
 .site-nav-links {

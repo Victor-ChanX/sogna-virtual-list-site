@@ -38,6 +38,9 @@ function SiteNav({ lang, path, onMenu }: { lang: Lang; path: string; onMenu: () 
           <BrandMark />
           <span className="brand-name">sogna-virtual-list</span>
         </Link>
+        <a className="version-chip" href={CHANGELOG_URL} title={t(lang, "What changed in this version", "这个版本的更新内容")}>
+          v{LIBRARY_VERSION}
+        </a>
         <div className="site-nav-links">
           {links.map((link) => (
             <Link key={link.to} to={pathFor(lang, link.to)} aria-current={link.active ? "page" : undefined}>
