@@ -336,8 +336,13 @@ export function ChatDemo({
     window.setTimeout(() => loadOlderRef.current(), 350);
   }, []);
 
+  const opened = useRef(false);
   useEffect(() => {
-    addLog(tt("Open", "打开"), tt("Opened on the latest message.", "已定位到最新消息。"));
+    // Logged once, even when StrictMode runs this effect twice in development.
+    if (!opened.current) {
+      opened.current = true;
+      addLog(tt("Open", "打开"), tt("Opened on the latest message.", "已定位到最新消息。"));
+    }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = autoStream && !reduced ? window.setTimeout(startStream, 900) : undefined;

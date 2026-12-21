@@ -22,7 +22,8 @@ export const SECTIONS: { id: SectionId; title: Text }[] = [
 ];
 
 export interface PageDef {
-  /** Path without the language prefix: "", "api", "examples/streaming". */
+  /** Path without the language prefix: "docs", "api", "examples/streaming".
+   * The home page ("") is not a documentation page and is not listed here. */
   path: string;
   section: SectionId;
   title: Text;
@@ -37,7 +38,7 @@ const prose = (lang: Lang, en: ReactNode, zh: ReactNode) => (lang === "zh" ? zh 
 
 const CODE_INSTALL = "npm install sogna-virtual-list";
 
-const CODE_QUICK_START = `import { SognaVirtualList } from "sogna-virtual-list";
+export const CODE_QUICK_START = `import { SognaVirtualList } from "sogna-virtual-list";
 
 type Message = { id: string; role: "user" | "assistant"; text: string };
 
@@ -163,7 +164,7 @@ const CODE_LARGE = `<SognaVirtualList<Message, null>
 
 export const PAGES: PageDef[] = [
   {
-    path: "",
+    path: "docs",
     section: "start",
     title: ["Introduction", "简介"],
     description: [

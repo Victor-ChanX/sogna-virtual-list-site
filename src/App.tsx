@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router";
 
 import { BrandMark, MenuIcon, OpenInNewIcon } from "./components/Icons";
+import { HomePage } from "./HomePage";
 import { PAGES, SECTIONS, pageByPath, type PageDef } from "./content";
 import {
   CHANGELOG_URL,
@@ -25,6 +26,26 @@ function currentPath(pathname: string, lang: Lang): string {
   return withoutLang.replace(/^\/+|\/+$/g, "");
 }
 
+/** The top-level destinations, shown as tabs in the app bar on wide screens. */
+function PrimaryNav({ lang, path }: { lang: Lang; path: string }) {
+  const tabs: { label: string; to: string; active: boolean }[] = [
+    { label: t(lang, "Home", "首页"), to: "", active: path === "" },
+    { label: t(lang, "Docs", "文档"), to: "docs", active: path === "docs" },
+    { label: t(lang, "Examples", "示例"), to: "examples/streaming", active: path.startsWith("examples/") },
+    { label: "API", to: "api", active: path === "api" },
+  ];
+
+  return (
+    <nav className="primary-nav" aria-label={t(lang, "Main", "主导航")}>
+      {tabs.map((tab) => (
+        <Link key={tab.to} to={pathFor(lang, tab.to)} aria-current={tab.active ? "page" : undefined}>
+          {tab.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 function TopAppBar({ lang, path, onMenu }: { lang: Lang; path: string; onMenu: () => void }) {
   return (
     <header className="top-app-bar">
@@ -38,6 +59,7 @@ function TopAppBar({ lang, path, onMenu }: { lang: Lang; path: string; onMenu: (
       <span className="version-chip" title={t(lang, "Version shown on this site", "本站展示的版本")}>
         v{LIBRARY_VERSION}
       </span>
+      <PrimaryNav lang={lang} path={path} />
       <div className="app-bar-spacer" />
       <div className="app-bar-actions">
         <nav className="segmented" aria-label={t(lang, "Language", "语言")}>
@@ -64,11 +86,14 @@ function NavDrawer({
   path,
   open,
   onNavigate,
+  modalOnly = false,
 }: {
   lang: Lang;
   path: string;
   open: boolean;
   onNavigate: () => void;
+  /** On the home page the drawer is only a menu, never a sidebar. */
+  modalOnly?: boolean;
 }) {
   const external: [string, string][] = [
     [t(lang, "How it compares", "与其他方案对比"), comparisonUrl(lang)],
@@ -76,7 +101,21 @@ function NavDrawer({
   ];
 
   return (
-    <nav className="nav-drawer" data-open={open} aria-label={t(lang, "Documentation", "文档")}>
+    <nav
+      className={modalOnly ? "nav-drawer modal-only" : "nav-drawer"}
+      data-open={open}
+      aria-label={t(lang, "Documentation", "文档")}
+    >
+      <div className="nav-section">
+        <Link
+          to={pathFor(lang, "")}
+          className="nav-item"
+          aria-current={path === "" ? "page" : undefined}
+          onClick={onNavigate}
+        >
+          {t(lang, "Home", "首页")}
+        </Link>
+      </div>
       {SECTIONS.map((section) => (
         <div className="nav-section" key={section.id}>
           <h2 className="nav-headline">{pick(lang, section.title)}</h2>
@@ -140,7 +179,7 @@ function StandardPage({ lang, page }: { lang: Lang; page: PageDef }) {
     <article className="page">
       <header className="page-header">
         <p className="page-section-label">{sectionTitle(lang, page)}</p>
-        <h1 className="page-title">{page.path === "" ? "sogna-virtual-list" : pick(lang, page.title)}</h1>
+        <h1 className="page-title">{page.path === "docs" ? "sogna-virtual-list" : pick(lang, page.title)}</h1>
         <p className="page-description">{pick(lang, page.description)}</p>
       </header>
       {page.body?.(lang)}
@@ -155,7 +194,7 @@ function NotFound({ lang }: { lang: Lang }) {
       <header className="page-header">
         <h1 className="page-title">{t(lang, "This page does not exist", "页面不存在")}</h1>
         <p className="page-description">
-          <Link to={pathFor(lang, "")}>{t(lang, "Go to the introduction", "前往简介")}</Link>
+          <Link to={pathFor(lang, "")}>{t(lang, "Go to the home page", "前往首页")}</Link>
         </p>
       </header>
     </article>
@@ -166,15 +205,18 @@ function Site({ lang }: { lang: Lang }) {
   const { pathname } = useLocation();
   const path = currentPath(pathname, lang);
   const page = pageByPath(path);
+  const isHome = path === "";
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Language, title, and scroll position follow the route.
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = page
-      ? `${page.path === "" ? t(lang, "React virtual list for chat", "为聊天打造的 React 虚拟列表") : pick(lang, page.title)} — sogna-virtual-list`
-      : "sogna-virtual-list";
-  }, [lang, page]);
+    document.title = isHome
+      ? `sogna-virtual-list — ${t(lang, "the React virtual list for chat", "为聊天打造的 React 虚拟列表")}`
+      : page
+        ? `${pick(lang, page.title)} — sogna-virtual-list`
+        : "sogna-virtual-list";
+  }, [isHome, lang, page]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -191,6 +233,19 @@ function Site({ lang }: { lang: Lang }) {
 
     return () => window.removeEventListener("keydown", onKey);
   }, [drawerOpen]);
+
+  if (isHome) {
+    return (
+      <>
+        <TopAppBar lang={lang} path={path} onMenu={() => setDrawerOpen(true)} />
+        <NavDrawer lang={lang} path={path} open={drawerOpen} onNavigate={() => setDrawerOpen(false)} modalOnly />
+        <div className="scrim modal-only" data-open={drawerOpen} onClick={() => setDrawerOpen(false)} aria-hidden="true" />
+        <main key={pathname}>
+          <HomePage lang={lang} />
+        </main>
+      </>
+    );
+  }
 
   return (
     <>

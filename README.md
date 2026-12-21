@@ -3,9 +3,12 @@
 The bilingual (English / 中文) demo and documentation site for
 [`sogna-virtual-list`](https://github.com/Victor-ChanX/sogna-virtual-list).
 
-A classic documentation layout — app bar, navigation drawer, content — in the
-style of the TanStack Virtual and react-window sites: every example page is a
-title, a short explanation, a live example, and the code behind it.
+Like tanstack.com, it has a home page and a documentation area. The home page
+introduces the library and compares it with the alternatives. The documentation
+uses a classic layout — app bar with Home / Docs / Examples / API tabs, a
+navigation drawer, content — in the style of the TanStack Virtual and
+react-window sites. Every example page is a title, a short explanation, a live
+example, and the code behind it.
 
 ## Design
 
@@ -72,7 +75,8 @@ Code: keywords `#72C2FF`, strings `#A1E7B8`, types `#6FC8CA`, comments
 
 | Page | Shows |
 | --- | --- |
-| Introduction | A live chat: stream a reply, load history, trim. A log measures, every frame, how far the reader's place moved. |
+| Home (`/`) | Hero with a live chat; six feature cards that open their examples; a comparison table with react-virtuoso, Virtuoso Message List, TanStack Virtual, virtua and react-window; quick start; who it is and is not for. |
+| Introduction (`/docs`) | A live chat: stream a reply, load history, trim. A log measures, every frame, how far the reader's place moved. |
 | API reference | The README from the installed npm package, rendered at build time, with an "On this page" rail. |
 | Chat behavior | Streaming replies, loading history, trimming old messages, short bottom-up conversations. |
 | Layout | Day separators, scrolling with the page, a list inside a panel. |
@@ -96,8 +100,9 @@ npm run preview    # serve dist/ at http://localhost:5185
 
 ```
 src/
-├── main.tsx, App.tsx   → router, app bar, navigation drawer, pager
-├── content.tsx         → every page: sections, titles, text, code
+├── main.tsx, App.tsx   → router, app bar and tabs, navigation drawer, pager
+├── HomePage.tsx        → the home page, including the comparison table
+├── content.tsx         → every documentation page: sections, titles, text, code
 ├── ApiPage.tsx         → README → HTML (marked + sugar-high), loaded on demand
 ├── components/         → ChatDemo, the other demos, Example frame, CodeBlock
 ├── lib/                → conversation data, i18n helpers, library version
