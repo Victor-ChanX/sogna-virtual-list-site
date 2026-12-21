@@ -48,9 +48,12 @@ export function ChatDemo({
   actions,
   autoStream = false,
   initialCount = 16,
+  title,
 }: {
   lang: Lang;
   actions: ChatAction[];
+  /** Title bar text; defaults to the trip the conversation is about. */
+  title?: string;
   /** Stream one reply on arrival (skipped when reduced motion is preferred). */
   autoStream?: boolean;
   initialCount?: number;
@@ -63,6 +66,8 @@ export function ChatDemo({
   const [log, setLog] = useState<LogEntry[]>([]);
   const [streaming, setStreaming] = useState(false);
   const [count, setCount] = useState(initial.length);
+  /** The latest measured movement of the reader's place, for the title bar. */
+  const [lastShift, setLastShift] = useState<string | null>(null);
 
   const watch = useRef<Watch>({ anchorId: null, lastTop: 0, maxShift: 0, measured: 0 });
   const lastInputAt = useRef(-Infinity);
@@ -80,6 +85,7 @@ export function ChatDemo({
     logId.current += 1;
     const entry: LogEntry = { id: logId.current, badge, text, measured };
     setLog((entries) => [...entries.slice(-3), entry]);
+    if (measured) setLastShift(badge);
   }, []);
 
   const beginEpisode = () => {
@@ -359,6 +365,12 @@ export function ChatDemo({
   return (
     <Example
       lang={lang}
+      title={title ?? tt("Lake Verda trip", "绿湖徒步")}
+      meta={
+        lastShift
+          ? tt(`Your place moved ${lastShift}`, `所读位置移动 ${lastShift}`)
+          : tt(`${count} messages`, `${count} 条消息`)
+      }
       actions={
         <>
           {has("stream") ? (

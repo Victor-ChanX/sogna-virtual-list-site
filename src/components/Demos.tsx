@@ -20,6 +20,8 @@ export function BottomUpDemo({ lang }: { lang: Lang }) {
   return (
     <Example
       lang={lang}
+      title={t(lang, "New conversation", "新对话")}
+      meta={t(lang, `${count} messages`, `${count} 条消息`)}
       actions={
         <button
           type="button"
@@ -32,7 +34,6 @@ export function BottomUpDemo({ lang }: { lang: Lang }) {
           {t(lang, "Add a message", "添加一条消息")}
         </button>
       }
-      status={t(lang, `${count} messages`, `${count} 条消息`)}
     >
       <SognaVirtualList<Message, null>
         ref={ref}
@@ -54,7 +55,7 @@ export function DaySeparatorDemo({ lang }: { lang: Lang }) {
   const [data] = useState(() => multiDayConversation(lang));
 
   return (
-    <Example lang={lang}>
+    <Example lang={lang} title={t(lang, "Five days of planning", "五天的计划")} meta={t(lang, `${data.length} messages`, `${data.length} 条消息`)}>
       <SognaVirtualList<Message, Lang>
         initialData={data}
         context={lang}
@@ -82,7 +83,7 @@ export function PanelDemo({ lang }: { lang: Lang }) {
   const [data] = useState(() => conversation(lang, 40));
 
   return (
-    <Example lang={lang}>
+    <Example lang={lang} title={t(lang, "Trip panel", "行程面板")} meta={t(lang, "scrolls as one", "整体滚动")}>
       <div className="panel-scroller" ref={setParent} tabIndex={0}>
         <div className="panel-card">
           <strong>{t(lang, "Lake Verda ridge loop", "绿湖山脊环线")}</strong>
@@ -116,6 +117,8 @@ export function WindowDemo({ lang }: { lang: Lang }) {
   return (
     <Example
       lang={lang}
+      title={t(lang, "The whole page scrolls", "整个页面在滚动")}
+      meta={t(lang, "500 messages", "500 条消息")}
       status={
         <>
           {t(lang, "Showing messages ", "正在显示第 ")}
@@ -199,6 +202,8 @@ export function JumpDemo({ lang }: { lang: Lang }) {
   return (
     <Example
       lang={lang}
+      title={t(lang, "A long thread", "一段长对话")}
+      meta={t(lang, "1,000 messages", "1,000 条消息")}
       actions={
         <>
           <button type="button" className="btn btn-filled" onClick={() => jump(499)}>
@@ -237,6 +242,8 @@ export function LargeListDemo({ lang }: { lang: Lang }) {
   return (
     <Example
       lang={lang}
+      title={t(lang, "Ten thousand messages", "一万条消息")}
+      meta={t(lang, `${rendered} in the DOM`, `DOM 中 ${rendered} 条`)}
       actions={
         <>
           <button

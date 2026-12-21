@@ -1,74 +1,63 @@
 /*
- * Color: the "mint mambo" palette (薄荷曼波) — the cool greens and blues of
- * Nature-style figures — mapped onto Material Design 3 color roles.
+ * Design tokens.
  *
- * Swatches are used as given wherever they carry no text. Where text sits on
- * a color, a role may use a slightly deeper tone of a swatch so the pair meets
- * WCAG AA (4.5:1). Every such pair was checked; see README, "Color".
+ * The interface is neutral — paper, white panels, near-black ink, hairlines —
+ * in the manner of glot.com and topographlab.com. Color is reserved for the
+ * content, as in a Nature figure on a white page: the "mint mambo" palette
+ * (薄荷曼波) paints the chat itself — replies, your own messages, the
+ * reader's place, the day separators — and the dark demo band.
  *
- * Shape and type follow the M3 scales; the typeface follows Apple's HIG
- * guidance to use the platform's system font.
+ * Palette swatches are used as given where no text sits on them; where text
+ * does, a deeper tone of the swatch keeps the pair at WCAG AA (see README).
  */
 
 :root {
   color-scheme: light;
 
-  /* Blue: actions, links, your own messages.
-     #2D6E9E is #367DB0 deepened for 5.5:1 with white text. */
-  --md-primary: #2d6e9e;
-  --md-on-primary: #ffffff;
-  --md-primary-container: #dbf1fa;
-  --md-on-primary-container: #04579b;
+  /* ---- interface ---- */
+  --paper: #f5f7f6;
+  --panel: #ffffff;
+  --panel-sunken: #eef2f0;
+  --ink: #111417;
+  --ink-2: #474d53;
+  --ink-3: #6a7077;
+  --hairline: rgb(17 20 23 / 0.1);
+  --hairline-strong: rgb(17 20 23 / 0.16);
+  --shadow-sm: 0 1px 2px rgb(17 20 23 / 0.05), 0 1px 1px rgb(17 20 23 / 0.03);
+  --shadow-lg: 0 1px 2px rgb(17 20 23 / 0.05), 0 24px 48px -16px rgb(17 20 23 / 0.16);
+  --link: #04579b;
+  --focus: #04579b;
 
-  /* Mint green: selection and grouping (the active nav item, pinned days). */
-  --md-secondary: #3d9f3c;
-  --md-on-secondary: #ffffff;
-  --md-secondary-container: #ceefcc;
-  --md-on-secondary-container: #0e600f;
+  /* Primary buttons are ink pills; on dark they invert. */
+  --button-bg: #111417;
+  --button-ink: #ffffff;
 
-  /* Aqua: the reader's place, and nothing else. */
-  --md-tertiary: #3492b2;
-  --md-tertiary-container: #aceefe;
-  --md-on-tertiary-container: #04579b;
+  /* ---- content: the mint mambo palette ---- */
+  --reply: #e9f7e5;
+  --reply-ink: #13293d;
+  --mine: #2d6e9e; /* #367DB0 deepened: white text at 5.5:1 */
+  --mine-ink: #ffffff;
+  --place: #aceefe;
+  --place-edge: #3492b2;
+  --group: #ceefcc;
+  --group-ink: #0e600f;
+  --ours: #e9f7e5; /* this library's column in tables */
+  --live: #3d9f3c;
 
-  --md-error: #ba1a1a;
+  /* ---- type ---- */
+  --font: "Geist Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
 
-  /* Surfaces: ice-blue frame, near-white content, mint-white panels. */
-  --md-surface: #fafdfd;
-  --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #f3fbf2;
-  --md-surface-container: #dff3f8;
-  --md-surface-container-high: #e9f7e5;
-  --md-surface-container-highest: #d8e5f7;
-  --md-on-surface: #13293d;
-  --md-on-surface-variant: #3e5868;
-  --md-outline: #6f8c99;
-  --md-outline-variant: #bad2e1;
-  --md-inverse-surface: #13293d;
-  --md-inverse-on-surface: #e9f7e5;
-  --md-scrim: #000000;
+  /* ---- shape and space ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
 
-  /* M3 shape scale */
-  --md-shape-xs: 4px;
-  --md-shape-sm: 8px;
-  --md-shape-md: 12px;
-  --md-shape-lg: 16px;
-  --md-shape-xl: 28px;
-  --md-shape-full: 999px;
-
-  /* M3 state layer opacities */
-  --md-state-hover: 0.08;
-  --md-state-focus: 0.1;
-  --md-state-pressed: 0.1;
-
-  /* Type: the system face (HIG), the M3 type scale */
-  --font: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
-    "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Roboto Mono", Menlo,
-    Consolas, monospace;
-
-  /* 8dp grid */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -77,59 +66,100 @@
   --sp-6: 32px;
   --sp-7: 48px;
   --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 144px;
 
-  --app-bar: 64px;
-  --drawer: 288px;
+  --nav-top: 12px;
+  --nav-height: 56px;
+  --nav-offset: calc(var(--nav-top) + var(--nav-height) + 16px);
+  --sidebar: 248px;
 
-  /* sugar-high syntax colors, from the same palette (all ≥ 4.5:1 on the
-     code background) */
+  /* ---- code (sugar-high), from the palette, all ≥ 4.5:1 on white ---- */
   --sh-class: #1f6e8a;
-  --sh-identifier: var(--md-on-surface);
-  --sh-sign: var(--md-on-surface-variant);
-  --sh-property: var(--md-primary);
-  --sh-entity: var(--md-primary);
-  --sh-jsxliterals: var(--md-on-surface);
+  --sh-identifier: var(--ink);
+  --sh-sign: var(--ink-3);
+  --sh-property: #2d6e9e;
+  --sh-entity: #2d6e9e;
+  --sh-jsxliterals: var(--ink);
   --sh-string: #0e600f;
   --sh-keyword: #04579b;
   --sh-comment: #52707d;
 }
 
+/* Dark: the whole page when the system asks for it, and the dark demo band
+   on the home page in either mode. */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --md-primary: #72c2ff;
-    --md-on-primary: #04304f;
-    --md-primary-container: #04579b;
-    --md-on-primary-container: #d6f6ff;
+    --paper: #0d1113;
+    --panel: #151a1d;
+    --panel-sunken: #101517;
+    --ink: #eef1f2;
+    --ink-2: #b3bbc0;
+    --ink-3: #8d969c;
+    --hairline: rgb(255 255 255 / 0.1);
+    --hairline-strong: rgb(255 255 255 / 0.16);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.6);
+    --link: #72c2ff;
+    --focus: #72c2ff;
+    --button-bg: #eef1f2;
+    --button-ink: #111417;
 
-    --md-secondary: #53bd7d;
-    --md-on-secondary: #04301a;
-    --md-secondary-container: #1e5b3a;
-    --md-on-secondary-container: #ceefcc;
-
-    --md-tertiary: #6fc8ca;
-    --md-tertiary-container: #0e4f63;
-    --md-on-tertiary-container: #aceefe;
-
-    --md-error: #ffb4ab;
-
-    --md-surface: #0b1d24;
-    --md-surface-container-lowest: #071419;
-    --md-surface-container-low: #0f2028;
-    --md-surface-container: #10262e;
-    --md-surface-container-high: #18323c;
-    --md-surface-container-highest: #213e49;
-    --md-on-surface: #e3f2f5;
-    --md-on-surface-variant: #b4cbd3;
-    --md-outline: #7a97a2;
-    --md-outline-variant: #2a4650;
-    --md-inverse-surface: #e3f2f5;
-    --md-inverse-on-surface: #13293d;
+    --reply: #18323c;
+    --reply-ink: #e3f2f5;
+    --mine: #72c2ff;
+    --mine-ink: #04304f;
+    --place: #0e4f63;
+    --place-edge: #6fc8ca;
+    --group: #1e5b3a;
+    --group-ink: #ceefcc;
+    --ours: #16302a;
+    --live: #53bd7d;
 
     --sh-class: #6fc8ca;
+    --sh-property: #aceefe;
+    --sh-entity: #aceefe;
     --sh-string: #a1e7b8;
     --sh-keyword: #72c2ff;
     --sh-comment: #8aa6b0;
   }
+}
+
+.scope-dark {
+  color-scheme: dark;
+
+  --paper: #0b1d24;
+  --panel: #10262e;
+  --panel-sunken: #0b1d24;
+  --ink: #e3f2f5;
+  --ink-2: #b4cbd3;
+  --ink-3: #8aa6b0;
+  --hairline: rgb(255 255 255 / 0.12);
+  --hairline-strong: rgb(255 255 255 / 0.18);
+  --shadow-sm: none;
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.5);
+  --link: #72c2ff;
+  --focus: #72c2ff;
+  --button-bg: #e3f2f5;
+  --button-ink: #0b1d24;
+
+  --reply: #18323c;
+  --reply-ink: #e3f2f5;
+  --mine: #72c2ff;
+  --mine-ink: #04304f;
+  --place: #0e4f63;
+  --place-edge: #6fc8ca;
+  --group: #1e5b3a;
+  --group-ink: #ceefcc;
+  --live: #53bd7d;
+
+  --sh-class: #6fc8ca;
+  --sh-identifier: #e3f2f5;
+  --sh-property: #aceefe;
+  --sh-entity: #aceefe;
+  --sh-string: #a1e7b8;
+  --sh-keyword: #72c2ff;
+  --sh-comment: #8aa6b0;
 }

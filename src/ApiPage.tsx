@@ -99,7 +99,7 @@ export function ApiPage({ lang }: { lang: Lang }) {
     <div className="page-with-rail">
       <div>
         <header className="page-header">
-          <p className="page-section-label">{t(lang, "Getting started", "开始")}</p>
+          <p className="page-section">{t(lang, "Getting started", "开始")}</p>
           <h1 className="page-title">{t(lang, "API reference", "API 参考")}</h1>
           <p className="page-description">
             {t(
