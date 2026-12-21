@@ -8,7 +8,8 @@
     "dev": "vite --port 5184 --strictPort",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview --port 5185 --strictPort",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && npx wrangler@4 deploy"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

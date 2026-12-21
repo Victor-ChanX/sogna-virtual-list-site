@@ -127,11 +127,20 @@ else, set `VITE_SITE_URL` at build time, e.g.
 
 ## Deploy
 
-The build is static files in `dist/`: one HTML file per page, plus
-`404.html` for unknown paths. Cloudflare Pages serves `<path>/index.html`
-and answers unknown paths with `404.html` and a 404 status:
+The site is live at **https://sogna.dev**, served by Cloudflare as Workers
+static assets (no Worker code runs). The configuration is `wrangler.jsonc`:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variables: `NODE_VERSION=22`, and `VITE_SITE_URL` if the
-  site is not at `https://sogna.dev`
+- `dist/` is uploaded as is: one HTML file per page.
+- `/docs` redirects to `/docs/`; unknown paths get `404.html` with a 404
+  status.
+- `sogna.dev` is the custom domain; the `workers.dev` address and preview
+  URLs are off, so search engines see one copy of the site.
+
+To deploy, with the Cloudflare CLI logged in (`npx wrangler@4 login`):
+
+```bash
+npm run deploy     # build, prerender, upload
+```
+
+To publish the site at another address, change `routes` in
+`wrangler.jsonc` and set `VITE_SITE_URL` when building.
