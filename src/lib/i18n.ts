@@ -25,7 +25,3 @@ const REPO = "https://github.com/Victor-ChanX/sogna-virtual-list";
 export const GITHUB_URL = REPO;
 export const NPM_URL = "https://www.npmjs.com/package/sogna-virtual-list";
 export const CHANGELOG_URL = `${REPO}/blob/main/CHANGELOG.md`;
-
-export function comparisonUrl(lang: Lang): string {
-  return `${REPO}/blob/main/docs/comparison${lang === "zh" ? ".zh-CN" : ""}.md`;
-}

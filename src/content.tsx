@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { ChatDemo } from "./components/ChatDemo";
 import { CodeBlock } from "./components/CodeBlock";
+import { ComparisonTable, SimpleTable } from "./comparison";
 import {
   BottomUpDemo,
   DaySeparatorDemo,
@@ -215,6 +216,184 @@ export const PAGES: PageDef[] = [
       "Every prop and method, rendered from the README that ships inside the installed package.",
       "全部 prop 与方法，内容来自已安装 npm 包中附带的 README。",
     ],
+  },
+  {
+    path: "compare",
+    section: "start",
+    title: ["How it compares", "与其他方案对比"],
+    description: [
+      "When to use this library — and when another one is the better choice. Claims about other projects come from their own documentation, checked on 21 December 2026; sizes and timings were measured, and the method is at the end.",
+      "什么时候该用这个库——以及什么时候其他库是更好的选择。关于其他项目的说法都来自它们自己的文档，核对日期为 2026 年 12 月 21 日；体积和耗时为实测，测量方法见文末。",
+    ],
+    body: (lang) => (
+      <div className="prose">
+        <h2>{prose(lang, "The short version", "简短结论")}</h2>
+        <SimpleTable
+          lang={lang}
+          label={["When to use which library", "什么时候选哪个库"]}
+          head={[["If you need…", "如果你需要……"], ["Consider", "可以考虑"]]}
+          rows={[
+            [
+              ["A chat or AI-conversation list in React — streaming, loading history, keeping the reader's place — under the MIT license", "用 React 做聊天或 AI 对话列表——流式输出、加载历史、保持阅读位置——并且要 MIT 许可"],
+              "sogna-virtual-list",
+            ],
+            [
+              ["The most complete chat list component, with a company behind it, and a budget for it", "功能最完整、有公司支持的聊天列表组件，并且有预算"],
+              ["Virtuoso Message List (commercial)", "Virtuoso Message List（商业授权）"],
+            ],
+            [
+              ["Grids, tables, grouped lists or horizontal lists, from a library with years of production use", "网格、表格、分组列表或横向列表，并且看重多年的生产环境检验"],
+              "react-virtuoso",
+            ],
+            [
+              ["Full control over the markup, or a framework other than React", "完全掌控渲染的标记，或使用 React 以外的框架"],
+              ["TanStack Virtual or virtua", "TanStack Virtual 或 virtua"],
+            ],
+            [["The smallest possible bundle", "尽可能小的打包体积"], ["virtua or react-window", "virtua 或 react-window"]],
+          ]}
+        />
+
+        <h2>{prose(lang, "Feature by feature", "逐项对比")}</h2>
+        <p>
+          {prose(
+            lang,
+            "A dash means the documentation we checked does not mention it, not that it is impossible.",
+            "“—” 表示我们查阅的文档中没有提到，不代表做不到。",
+          )}
+        </p>
+        <ComparisonTable lang={lang} />
+
+        <h2>{prose(lang, "Where sogna-virtual-list is the weaker choice", "sogna-virtual-list 不如别人的地方")}</h2>
+        <ul>
+          <li>
+            {prose(
+              lang,
+              "It is young: 0.x, one maintainer. react-virtuoso and TanStack Virtual have years of reports from many applications; this library has been used in its maintainer's own projects, a much smaller sample.",
+              "它还很年轻：版本 0.x，只有一位维护者。react-virtuoso 和 TanStack Virtual 经历了多年、大量应用的反馈；这个库只在维护者自己的项目中用过，样本要小得多。",
+            )}
+          </li>
+          <li>
+            {prose(
+              lang,
+              "Vertical lists in React only. No grids, tables or horizontal lists, and none are planned. Group headers are separators: no collapsing, no group-level API.",
+              "只做 React 的纵向列表。没有网格、表格或横向列表，也没有这方面的计划。分组标题只是分隔条：不能折叠，没有组级别的 API。",
+            )}
+          </li>
+          <li>
+            {prose(
+              lang,
+              "Mobile browsers have no automated tests yet. The suite runs in desktop Chromium, Firefox and WebKit; touch and momentum scrolling on iOS Safari and Android Chrome are not covered. TanStack Virtual's core includes a module for iOS gestures.",
+              "移动端浏览器还没有自动化测试。测试套件运行在桌面版 Chromium、Firefox 和 WebKit 中，iOS Safari 和 Android Chrome 上的触摸与惯性滚动没有覆盖。作为对比，TanStack Virtual 的核心包里带有处理 iOS 手势的模块。",
+            )}
+          </li>
+          <li>{prose(lang, "It is not the smallest: virtua and react-window are smaller.", "它不是最小的：virtua 和 react-window 更小。")}</li>
+          <li>
+            {prose(
+              lang,
+              "Very large lists cost more per update. Scrolling is O(log n), about 1 µs per scroll update at any size, but every data change — a streamed token, a prepended page — is O(n) in the list's length:",
+              "超长列表每次更新的开销更大。滚动是 O(log n)，任何规模下每次滚动更新都在 1 µs 左右；但每一次数据变化——一个流式 token、一页前插的历史——都与列表长度成正比，是 O(n)：",
+            )}
+          </li>
+        </ul>
+        <SimpleTable
+          lang={lang}
+          numeric
+          label={["Engine time per update", "每次更新的引擎耗时"]}
+          head={[["Messages", "消息数"], ["Per streamed token", "每个流式 token"], ["Per prepended page of 50", "每次前插 50 条"]]}
+          rows={[
+            ["1,000", "0.1 ms", "0.2–0.4 ms"],
+            ["10,000", "0.9–1.7 ms", "2 ms"],
+            ["100,000", "11–20 ms", "22–25 ms"],
+          ]}
+        />
+        <p>
+          {prose(
+            lang,
+            "Engine time only, before React renders. Up to about ten thousand messages it is negligible; at a hundred thousand, one streamed token can take a whole 60 fps frame. For streamed tokens, the higher figure is with the default itemIdentity; passing (item) => item.id is cheaper.",
+            "这只是引擎本身的耗时，不含 React 渲染。一万条以内可以忽略不计；到十万条时，一个流式 token 就可能用掉 60 fps 的一整帧。流式 token 一栏中较大的数字对应默认的 itemIdentity；传入 (item) => item.id 会更快。",
+          )}
+        </p>
+
+        <h2>{prose(lang, "Where it is the stronger choice", "它更有优势的地方")}</h2>
+        <ul>
+          <li>
+            {prose(
+              lang,
+              "The chat behaviors are built in, and free: following a stream only while the reader is at the bottom, keeping the viewport still when history is prepended or old messages are trimmed, and firing onStartReached once per visit to the top so loading history cannot loop. Each is one prop or one scroll modifier.",
+              "聊天行为是内置的，而且免费：只在读者位于底部时跟随流式输出；前插历史或删除旧消息时保持视口不动；每次到达顶部只触发一次 onStartReached，加载历史不会陷入循环。每一项都只是一个 prop 或一个滚动修饰符。",
+            )}
+          </li>
+          <li>
+            {prose(
+              lang,
+              "Those behaviors are tested in real browsers, frame by frame: the Playwright suite samples row positions on every animation frame in Chromium, Firefox and WebKit, and fails if the content moves for even one frame.",
+              "这些行为在真实浏览器中逐帧测试：Playwright 测试套件在 Chromium、Firefox 和 WebKit 中每一帧采样行的位置，内容哪怕只移动一帧也会失败。",
+            )}
+          </li>
+          <li>
+            {prose(
+              lang,
+              "It works in the three common layouts — its own scroll box, the window, or a parent element — with other content above the list.",
+              "适用于三种常见布局——自己的滚动容器、窗口或父元素——列表上方可以有其他内容。",
+            )}
+          </li>
+          <li>{prose(lang, "It ships test helpers, so you can test your own list in jsdom.", "自带测试工具，方便你在 jsdom 中测试自己的列表。")}</li>
+        </ul>
+
+        <h2>{prose(lang, "A note on Virtuoso", "关于 Virtuoso")}</h2>
+        <p>
+          {prose(
+            lang,
+            "Some internal engine primitives are adapted from MIT-licensed react-virtuoso. If you know Virtuoso Message List, the data + scrollModifier model will look familiar. This library is not affiliated with or endorsed by Virtuoso, and it is not a drop-in replacement for the Message List: its props and behavior differ, and it has not been tested as one. If you need vendor support or the Message List's feature set, its license is the better buy.",
+            "部分内部引擎基础实现改编自 MIT 许可的 react-virtuoso。如果你熟悉 Virtuoso Message List，会觉得 data + scrollModifier 的用法很眼熟。本库与 Virtuoso 没有任何关联，也未获其认可；它也不是 Message List 的直接替代品：props 和行为都有差异，也没有按替代品的标准测试过。如果你需要厂商支持或 Message List 的完整功能，购买它的授权是更好的选择。",
+          )}
+        </p>
+
+        <h2>{prose(lang, "How the numbers were measured", "数据是怎么测的")}</h2>
+        <p>
+          {prose(
+            lang,
+            "Bundle size: each library was installed from npm (react-virtuoso 4.18.27, Virtuoso Message List 1.25.4, TanStack Virtual 3.15.4, virtua 0.56.1, react-window 2.5.7, sogna-virtual-list 0.4.1), and its main entry was bundled alone with esbuild — minified, ESM, React excluded — then gzipped at level 9. Your bundler and the parts you import will change the numbers; the ratios are what matter.",
+            "打包体积：每个库都从 npm 安装（react-virtuoso 4.18.27、Virtuoso Message List 1.25.4、TanStack Virtual 3.15.4、virtua 0.56.1、react-window 2.5.7、sogna-virtual-list 0.4.1），单独用 esbuild 打包主入口——压缩、ESM、不含 React——再以 9 级 gzip 压缩。你的打包工具和实际导入的部分会让数字有所不同，重要的是它们之间的比例。",
+          )}
+        </p>
+        <p>
+          {prose(
+            lang,
+            "Engine cost: the list engine was driven directly, without the DOM or React, on an Apple M2 Max with Node.js 26 — 200 streamed tokens each replacing the last message with a new object, one prepended page of 50, and 1,000 scroll updates, at each list size.",
+            "引擎耗时：在 Apple M2 Max、Node.js 26 上直接驱动列表引擎（不含 DOM 和 React）——在每种列表规模下进行 200 次流式 token 更新（每次用新对象替换最后一条消息）、一次前插 50 条、1,000 次滚动更新。",
+          )}
+        </p>
+
+        <h2>{prose(lang, "Sources", "来源")}</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/petyosi/react-virtuoso">react-virtuoso</a>
+            {prose(lang, " and its ", " 及其")}
+            <a href="https://virtuoso.dev/react-virtuoso/api-reference/virtuoso/">{prose(lang, "API reference", "API 文档")}</a>
+          </li>
+          <li>
+            <a href="https://virtuoso.dev/message-list/">Virtuoso Message List</a>
+            {prose(lang, ", its ", "，及其")}
+            <a href="https://virtuoso.dev/message-list/licensing/">{prose(lang, "licensing", "授权说明")}</a>
+            {prose(lang, " and ", "和")}
+            <a href="https://virtuoso.dev/pricing/">{prose(lang, "pricing", "价格")}</a>
+            {prose(lang, " pages", "页面")}
+          </li>
+          <li>
+            <a href="https://tanstack.com/virtual/latest/docs/introduction">TanStack Virtual</a>
+            {prose(lang, " and its ", " 及其")}
+            <a href="https://tanstack.com/virtual/latest/docs/chat">{prose(lang, "chat guide", "聊天指南")}</a>
+          </li>
+          <li>
+            <a href="https://github.com/inokawa/virtua">virtua</a>
+          </li>
+          <li>
+            <a href="https://github.com/bvaughn/react-window">react-window</a>
+          </li>
+        </ul>
+      </div>
+    ),
   },
   {
     path: "examples/streaming",

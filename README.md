@@ -54,6 +54,7 @@ Tokens live in `src/styles/tokens.css`.
 | Home (`/`) | Hero with a live chat; four giant-word scenes (Rewind, Group, Jump, Embed), each with its demo; a dark band with ten thousand messages; three steps; a comparison table with react-virtuoso, Virtuoso Message List, TanStack Virtual, virtua and react-window; what it is and is not for. |
 | Introduction (`/docs`) | A live chat: stream a reply, load history, trim. A log measures, every frame, how far the reader's place moved. |
 | API reference | The README from the installed npm package, rendered at build time, with an "On this page" rail. |
+| How it compares (`/compare`) | When to use which library, a feature table, where this library is weaker and stronger (with measured engine cost), the method, and sources. Kept on the site so it never points at a file that is not on the library's `main` yet. |
 | Chat behavior | Streaming replies, loading history, trimming old messages, short bottom-up conversations. |
 | Layout | Day separators, scrolling with the page, a list inside a panel. |
 | Navigation and scale | Jumping to a message, ten thousand messages. |
@@ -77,7 +78,8 @@ npm run preview    # serve dist/ at http://localhost:5185
 ```
 src/
 ├── main.tsx, App.tsx   → router, floating navigation, sidebar, pager
-├── HomePage.tsx        → the home page, including the comparison table
+├── HomePage.tsx        → the home page
+├── comparison.tsx      → the comparison tables, shared by the home and compare pages
 ├── content.tsx         → every documentation page: sections, titles, text, code
 ├── ApiPage.tsx         → README → HTML (marked + sugar-high), loaded on demand
 ├── components/         → ChatDemo, the other demos, Example frame, CodeBlock

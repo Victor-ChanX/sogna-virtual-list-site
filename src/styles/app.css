@@ -979,12 +979,14 @@ html[lang="zh-CN"] .hero h1 {
   padding: var(--sp-10) var(--sp-5) 0;
 }
 
+/* Big enough to mark a new idea, but always below the hero title so the
+   page keeps one top level. */
 .scene-word {
-  margin-bottom: var(--sp-7);
-  font-size: clamp(88px, 3rem + 13vw, 232px);
-  line-height: 0.8;
+  margin-bottom: var(--sp-5);
+  font-size: clamp(48px, 1rem + 4.6vw, 88px);
+  line-height: 0.9;
   font-weight: 600;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.055em;
   color: var(--ink);
 }
 
@@ -993,9 +995,9 @@ html[lang="zh-CN"] .hero h1 {
 }
 
 html[lang="zh-CN"] .scene-word {
-  font-size: clamp(80px, 2.6rem + 11vw, 196px);
-  letter-spacing: -0.02em;
-  line-height: 0.95;
+  font-size: clamp(44px, 1rem + 4vw, 80px);
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 .scene-body {
@@ -1237,6 +1239,49 @@ html[lang="zh-CN"] .section-head h2 {
   background: var(--ours);
   color: var(--ink);
   font-weight: 600;
+}
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.simple-table th,
+.simple-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.simple-table tbody tr:last-child th,
+.simple-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.simple-table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.simple-table tbody th {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.simple-table td {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.simple-table.numeric th:not(:first-child),
+.simple-table.numeric td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 .fine-print {

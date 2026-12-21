@@ -4,7 +4,7 @@ import { Link, Route, Routes, useLocation } from "react-router";
 import { HomePage } from "./HomePage";
 import { BrandMark, MenuIcon, OpenInNewIcon } from "./components/Icons";
 import { PAGES, SECTIONS, pageByPath, type PageDef } from "./content";
-import { CHANGELOG_URL, GITHUB_URL, comparisonUrl, pathFor, pick, t, type Lang } from "./lib/i18n";
+import { CHANGELOG_URL, GITHUB_URL, pathFor, pick, t, type Lang } from "./lib/i18n";
 import { LIBRARY_VERSION } from "./lib/library";
 
 // The API page carries the README and a markdown renderer; load it only there.
@@ -44,7 +44,9 @@ function SiteNav({ lang, path, onMenu }: { lang: Lang; path: string; onMenu: () 
               {link.label}
             </Link>
           ))}
-          <a href={comparisonUrl(lang)}>{t(lang, "Compare", "对比")}</a>
+          <Link to={pathFor(lang, "compare")} aria-current={path === "compare" ? "page" : undefined}>
+            {t(lang, "Compare", "对比")}
+          </Link>
         </div>
         <div className="site-nav-end">
           <span className="lang-switch" role="group" aria-label={t(lang, "Language", "语言")}>
@@ -79,7 +81,6 @@ function Sidebar({
   modalOnly?: boolean;
 }) {
   const external: [string, string][] = [
-    [t(lang, "How it compares", "与其他方案对比"), comparisonUrl(lang)],
     [t(lang, "Changelog", "更新日志"), CHANGELOG_URL],
     ["GitHub", GITHUB_URL],
   ];

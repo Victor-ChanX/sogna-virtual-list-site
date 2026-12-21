@@ -4,86 +4,11 @@ import { Link } from "react-router";
 import { ChatDemo } from "./components/ChatDemo";
 import { DaySeparatorDemo, JumpDemo, LargeListDemo, PanelDemo } from "./components/Demos";
 import { highlightCode } from "./components/CodeBlock";
-import { CHANGELOG_URL, GITHUB_URL, NPM_URL, comparisonUrl, pathFor, pick, t, type Lang } from "./lib/i18n";
+import { ComparisonTable } from "./comparison";
+import { CHANGELOG_URL, GITHUB_URL, NPM_URL, pathFor, t, type Lang } from "./lib/i18n";
 import { LIBRARY_VERSION } from "./lib/library";
 
 const INSTALL = "npm install sogna-virtual-list";
-
-type Text = readonly [en: string, zh: string];
-type Cell = string | Text;
-
-// ---------------------------------------------------------------- comparison
-
-/**
- * Condensed from docs/comparison.md in the library repository. Claims about
- * other libraries come from their own documentation (checked 2026-12-21);
- * sizes were measured the same way for all six.
- */
-const LIBRARIES = ["sogna-virtual-list", "react-virtuoso", "Virtuoso Message List", "TanStack Virtual", "virtua", "react-window"];
-
-const COMPARISON: { label: Text; cells: Cell[] }[] = [
-  { label: ["License", "许可"], cells: ["MIT", "MIT", ["Commercial", "商业授权"], "MIT", "MIT", "MIT"] },
-  {
-    label: ["Frameworks", "框架"],
-    cells: [
-      "React",
-      "React",
-      "React",
-      ["React, Vue, Svelte, Solid, Lit, Angular", "React、Vue、Svelte、Solid、Lit、Angular"],
-      ["React, Vue, Solid, Svelte, Angular", "React、Vue、Solid、Svelte、Angular"],
-      "React",
-    ],
-  },
-  {
-    label: ["Follow a streaming reply", "跟随流式回复"],
-    cells: [["Built in", "内置"], "followOutput", ["Built in", "内置"], ["Chat guide (headless)", "聊天指南（无头）"], "—", "—"],
-  },
-  {
-    label: ["Load history without a jump", "加载历史不跳动"],
-    cells: [["Built in", "内置"], "firstItemIndex", ["Built in", "内置"], ["Chat guide (headless)", "聊天指南（无头）"], "shift", "—"],
-  },
-  { label: ["Sticky group headers", "吸顶分组标题"], cells: [["Yes", "支持"], "GroupedVirtuoso", "—", "—", "—", "—"] },
-  {
-    label: ["Grids, tables, horizontal", "网格、表格、横向"],
-    cells: [["No", "不支持"], ["All three", "都支持"], "—", ["All three", "都支持"], ["Grid, horizontal", "网格、横向"], ["Grid", "网格"]],
-  },
-  { label: ["Size, min + gzip", "体积（压缩 + gzip）"], cells: ["8.7 kB", "21.2 kB", "27.2 kB", "13.1 kB", "4.1 kB", "6.9 kB"] },
-];
-
-function ComparisonTable({ lang }: { lang: Lang }) {
-  const cell = (value: Cell) => (typeof value === "string" ? value : pick(lang, value));
-
-  return (
-    <div className="table-card" tabIndex={0} role="region" aria-label={t(lang, "Comparison table", "对比表")}>
-      <table className="compare-table">
-        <thead>
-          <tr>
-            <th scope="col">
-              <span className="visually-hidden">{t(lang, "Feature", "特性")}</span>
-            </th>
-            {LIBRARIES.map((name, index) => (
-              <th scope="col" key={name} className={index === 0 ? "ours" : undefined}>
-                {name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {COMPARISON.map((row) => (
-            <tr key={row.label[0]}>
-              <th scope="row">{pick(lang, row.label)}</th>
-              {row.cells.map((value, index) => (
-                <td key={index} className={index === 0 ? "ours" : undefined}>
-                  {cell(value)}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 // ---------------------------------------------------------------- pieces
 
@@ -335,7 +260,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             "Checked against each library's own documentation on 21 December 2026. Sizes: the main entry bundled alone with esbuild, React excluded.",
             "依据各库自己的文档核对，时间为 2026 年 12 月 21 日。体积：用 esbuild 单独打包主入口，不含 React。",
           )}{" "}
-          <a href={comparisonUrl(lang)}>{tt("Full comparison, sources and method", "完整对比、来源与测量方法")}</a>
+          <Link to={pathFor(lang, "compare")}>{tt("Full comparison, sources and method", "完整对比、来源与测量方法")}</Link>
         </p>
       </section>
 
