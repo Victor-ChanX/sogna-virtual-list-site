@@ -1,29 +1,28 @@
 {
   "name": "sogna-virtual-list-site",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Bilingual documentation site and live demos for sogna-virtual-list.",
+  "description": "Bilingual demo and documentation site for sogna-virtual-list.",
+  "type": "module",
   "scripts": {
-    "dev": "next dev -p 5184",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vite --port 5184 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5185 --strictPort",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "^15.5.4",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "sogna-virtual-list": "^0.4.1"
+    "marked": "^18.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "sogna-virtual-list": "^0.4.1",
+    "sugar-high": "^2.8.0"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "typescript": "^5.9.3"
-  },
-  "overrides": {
-    "next": {
-      "postcss": "^8.5.23"
-    }
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }

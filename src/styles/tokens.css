@@ -1,0 +1,115 @@
+/*
+ * Material Design 3 color roles, generated with Google's
+ * @material/material-color-utilities (SchemeTonalSpot, seed #4F6BED).
+ * Shape and type follow the M3 scales; the typeface follows Apple's HIG
+ * guidance to use the platform's system font (SF Pro on Apple devices,
+ * Roboto on Android, Segoe UI on Windows).
+ */
+
+:root {
+  color-scheme: light;
+
+  --md-primary: #505b92;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #dee1ff;
+  --md-on-primary-container: #384379;
+  --md-secondary: #5a5d72;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #dfe1f9;
+  --md-on-secondary-container: #434659;
+  --md-tertiary: #76546e;
+  --md-tertiary-container: #ffd7f2;
+  --md-on-tertiary-container: #5c3c55;
+  --md-error: #ba1a1a;
+  --md-surface: #fbf8ff;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f5f2fa;
+  --md-surface-container: #efedf4;
+  --md-surface-container-high: #e9e7ef;
+  --md-surface-container-highest: #e3e1e9;
+  --md-on-surface: #1b1b21;
+  --md-on-surface-variant: #46464f;
+  --md-outline: #767680;
+  --md-outline-variant: #c6c5d0;
+  --md-inverse-surface: #303036;
+  --md-inverse-on-surface: #f2f0f7;
+  --md-scrim: #000000;
+
+  /* M3 shape scale */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 999px;
+
+  /* M3 state layer opacities */
+  --md-state-hover: 0.08;
+  --md-state-focus: 0.1;
+  --md-state-pressed: 0.1;
+
+  /* Type: the system face (HIG), the M3 type scale */
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Roboto Mono", Menlo,
+    Consolas, monospace;
+
+  /* 8dp grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --app-bar: 64px;
+  --drawer: 288px;
+
+  /* sugar-high syntax colors, mapped to color roles */
+  --sh-class: var(--md-tertiary);
+  --sh-identifier: var(--md-on-surface);
+  --sh-sign: var(--md-on-surface-variant);
+  --sh-property: var(--md-primary);
+  --sh-entity: var(--md-primary);
+  --sh-jsxliterals: var(--md-on-surface);
+  --sh-string: #0b6e4f;
+  --sh-keyword: #a4316a;
+  --sh-comment: var(--md-outline);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --md-primary: #b9c3ff;
+    --md-on-primary: #212c61;
+    --md-primary-container: #384379;
+    --md-on-primary-container: #dee1ff;
+    --md-secondary: #c3c5dd;
+    --md-on-secondary: #2c2f42;
+    --md-secondary-container: #434659;
+    --md-on-secondary-container: #dfe1f9;
+    --md-tertiary: #e5bad8;
+    --md-tertiary-container: #5c3c55;
+    --md-on-tertiary-container: #ffd7f2;
+    --md-error: #ffb4ab;
+    --md-surface: #121318;
+    --md-surface-container-lowest: #0d0e13;
+    --md-surface-container-low: #1b1b21;
+    --md-surface-container: #1f1f25;
+    --md-surface-container-high: #292a2f;
+    --md-surface-container-highest: #34343a;
+    --md-on-surface: #e3e1e9;
+    --md-on-surface-variant: #c6c5d0;
+    --md-outline: #90909a;
+    --md-outline-variant: #46464f;
+    --md-inverse-surface: #e3e1e9;
+    --md-inverse-on-surface: #303036;
+
+    --sh-string: #7fd8b4;
+    --sh-keyword: #ffafd1;
+  }
+}

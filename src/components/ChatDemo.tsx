@@ -1,23 +1,25 @@
-"use client";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SognaVirtualList } from "sogna-virtual-list";
 import type { SognaVirtualListMethods } from "sogna-virtual-list";
 
-import { conversation, nextId, replyTokens, type Message } from "@/lib/conversation";
-import { t, type Lang } from "@/lib/i18n";
+import { conversation, nextId, replyTokens, type Message } from "../lib/conversation";
+import { t, type Lang } from "../lib/i18n";
 
 import { Bubble } from "./Bubble";
+import { Example } from "./Example";
 
 const HISTORY_PAGE = 20;
 const TRIM = 10;
 const TOKEN_MS = 45;
 
+export type ChatAction = "stream" | "history" | "trim" | "jump";
+
 interface LogEntry {
   id: number;
+  /** Short label for the leading badge, or the measured shift. */
+  badge: string;
+  measured: boolean;
   text: string;
-  /** Set when the entry reports a measured shift of the reader's place. */
-  shift?: number;
 }
 
 /** What the measuring loop knows about the reader's place. */
@@ -30,26 +32,34 @@ interface Watch {
   measured: number;
 }
 
-function formatPx(px: number) {
-  return px < 0.5 ? "0" : px.toFixed(1);
-}
+const formatPx = (px: number) => (px < 0.5 ? "0 px" : `${px.toFixed(1)} px`);
 
 /**
- * The hero demo: a real chat thread with a highlighter on the message the
- * reader is looking at, and a log of what the list did — each entry with the
- * measured movement of that message.
+ * A chat thread with a marker on the message the reader is looking at, and a
+ * log of what the list did — each entry with the measured movement of that
+ * message.
  *
- * Movement is measured once per animation frame, and only in frames where
- * the reader is neither scrolling nor pinned to the bottom (where following
- * the reply is the point). Anything left is movement the reader did not ask
- * for: a jump.
+ * Movement is sampled once per animation frame, and only in frames where the
+ * reader is neither scrolling nor pinned to the bottom (where following the
+ * reply is the point). What is left is movement the reader did not ask for.
  */
-export function HeroChat({ lang }: { lang: Lang }) {
+export function ChatDemo({
+  lang,
+  actions,
+  autoStream = false,
+  initialCount = 16,
+}: {
+  lang: Lang;
+  actions: ChatAction[];
+  /** Stream one reply on arrival (skipped when reduced motion is preferred). */
+  autoStream?: boolean;
+  initialCount?: number;
+}) {
   const listRef = useRef<SognaVirtualListMethods<Message, null>>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const markerRef = useRef<HTMLDivElement>(null);
 
-  const [initial] = useState(() => conversation(lang, 16));
+  const [initial] = useState(() => conversation(lang, initialCount));
   const [log, setLog] = useState<LogEntry[]>([]);
   const [streaming, setStreaming] = useState(false);
   const [count, setCount] = useState(initial.length);
@@ -64,27 +74,17 @@ export function HeroChat({ lang }: { lang: Lang }) {
   const logId = useRef(0);
 
   const tt = useCallback((en: string, zh: string) => t(lang, en, zh), [lang]);
+  const has = (action: ChatAction) => actions.includes(action);
 
-  const addLog = useCallback((text: string, shift?: number) => {
+  const addLog = useCallback((badge: string, text: string, measured = false) => {
     logId.current += 1;
-    const entry: LogEntry = { id: logId.current, text, shift };
+    const entry: LogEntry = { id: logId.current, badge, text, measured };
     setLog((entries) => [...entries.slice(-3), entry]);
   }, []);
 
   const beginEpisode = () => {
     watch.current.maxShift = 0;
     watch.current.measured = 0;
-  };
-
-  /** Resolve after the list has settled: a few frames with no movement. */
-  const afterSettle = (run: () => void) => {
-    let frames = 0;
-    const tick = () => {
-      frames += 1;
-      if (frames >= 12) run();
-      else requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
   };
 
   const userActive = () =>
@@ -101,7 +101,7 @@ export function HeroChat({ lang }: { lang: Lang }) {
       lastInputAt.current = performance.now();
     };
     const onScroll = () => {
-      // Momentum after a wheel or touch keeps arriving as scroll events.
+      // Momentum after a wheel or a touch keeps arriving as scroll events.
       if (performance.now() - lastInputAt.current < 250) mark();
     };
     const onTouchStart = () => {
@@ -118,7 +118,6 @@ export function HeroChat({ lang }: { lang: Lang }) {
     };
     const onPointerUp = () => {
       pointerDown.current = false;
-      mark();
     };
 
     scroller.addEventListener("wheel", mark, { passive: true });
@@ -140,7 +139,7 @@ export function HeroChat({ lang }: { lang: Lang }) {
     };
   }, []);
 
-  // ---- the measuring loop, and the highlighter ----
+  // ---- the measuring loop, and the marker ----
   useEffect(() => {
     let raf = 0;
 
@@ -150,8 +149,8 @@ export function HeroChat({ lang }: { lang: Lang }) {
       const list = listRef.current;
       const scroller = list?.scrollerElement();
       const marker = markerRef.current;
-      const container = frameRef.current;
-      if (!list || !scroller || !marker || !container) return;
+      const body = bodyRef.current;
+      if (!list || !scroller || !marker || !body) return;
 
       const location = list.getScrollLocation();
       const w = watch.current;
@@ -166,8 +165,8 @@ export function HeroChat({ lang }: { lang: Lang }) {
           : null;
 
         if (!row || userActive()) {
-          // Re-pick the reader's place: the first message that starts
-          // inside the viewport.
+          // Re-pick the reader's place: the first message that starts inside
+          // the viewport.
           row =
             Array.from(scroller.querySelectorAll<HTMLElement>("[data-msg-id]")).find(
               (candidate) => candidate.getBoundingClientRect().top >= viewTop - 0.5,
@@ -183,9 +182,8 @@ export function HeroChat({ lang }: { lang: Lang }) {
 
         if (row) {
           const rect = row.getBoundingClientRect();
-          const origin = container.getBoundingClientRect().top;
           marker.style.opacity = "1";
-          marker.style.transform = `translateY(${rect.top - origin}px)`;
+          marker.style.transform = `translateY(${rect.top - body.getBoundingClientRect().top}px)`;
           marker.style.height = `${rect.height}px`;
         } else {
           marker.style.opacity = "0";
@@ -194,14 +192,14 @@ export function HeroChat({ lang }: { lang: Lang }) {
 
       // Narrate the moments the reader leaves and rejoins a streaming reply.
       if (streamTimer.current && wasAtBottom.current !== location.isAtBottom) {
-        addLog(
-          location.isAtBottom
-            ? tt("Back at the bottom. Following the reply again.", "回到底部，继续跟随回复。")
-            : tt(
-                "You scrolled up. The reply keeps streaming without moving you.",
-                "你向上滚动了。回复继续输出，但不会带着你走。",
-              ),
-        );
+        if (location.isAtBottom) {
+          addLog(tt("Follow", "跟随"), tt("Back at the bottom. Following the reply again.", "回到底部，继续跟随回复。"));
+        } else {
+          addLog(
+            tt("Scroll", "滚动"),
+            tt("You scrolled up. The reply keeps streaming without moving you.", "你向上滚动了。回复继续输出，但不会带着你走。"),
+          );
+        }
         beginEpisode();
       }
       wasAtBottom.current = location.isAtBottom;
@@ -211,6 +209,28 @@ export function HeroChat({ lang }: { lang: Lang }) {
 
     return () => cancelAnimationFrame(raf);
   }, [addLog, tt]);
+
+  /** Report an action once the list has settled, with the measured shift. */
+  const afterSettle = (label: string, measuredText: (px: string) => string, plainText: string) => {
+    beginEpisode();
+    let frames = 0;
+    const tick = () => {
+      frames += 1;
+      if (frames < 12) {
+        requestAnimationFrame(tick);
+
+        return;
+      }
+
+      const w = watch.current;
+      if (w.measured > 0 && w.anchorId) {
+        addLog(formatPx(w.maxShift), measuredText(formatPx(w.maxShift)), true);
+      } else {
+        addLog(label, plainText);
+      }
+    };
+    requestAnimationFrame(tick);
+  };
 
   // ---- actions ----
   const stopStream = useCallback(
@@ -223,19 +243,20 @@ export function HeroChat({ lang }: { lang: Lang }) {
 
       const w = watch.current;
       if (!finished) {
-        addLog(tt("Stopped the reply.", "已停止回复。"));
+        addLog(tt("Stream", "输出"), tt("Stopped the reply.", "已停止回复。"));
       } else if (wasAtBottom.current) {
-        addLog(tt("Reply finished. Followed it to the end.", "回复完成，一路跟随到底。"));
+        addLog(tt("Stream", "输出"), tt("Reply finished. Followed it to the end.", "回复完成，一路跟随到底。"));
       } else if (w.measured > 0) {
         addLog(
+          formatPx(w.maxShift),
           tt(
-            `Reply finished. Your place moved ${formatPx(w.maxShift)} px while you read.`,
-            `回复完成。你阅读期间，所读位置移动了 ${formatPx(w.maxShift)} px。`,
+            `Reply finished. Your place moved ${formatPx(w.maxShift)} while you read.`,
+            `回复完成。你阅读期间，所读位置移动了 ${formatPx(w.maxShift)}。`,
           ),
-          w.maxShift,
+          true,
         );
       } else {
-        addLog(tt("Reply finished.", "回复完成。"));
+        addLog(tt("Stream", "输出"), tt("Reply finished.", "回复完成。"));
       }
     },
     [addLog, tt],
@@ -256,10 +277,8 @@ export function HeroChat({ lang }: { lang: Lang }) {
     setStreaming(true);
     beginEpisode();
     addLog(
-      tt(
-        "Streaming a reply. Following it while you are at the bottom.",
-        "正在流式输出回复。你在底部时，列表会跟随它。",
-      ),
+      tt("Stream", "输出"),
+      tt("Streaming a reply. Following it while you are at the bottom.", "正在流式输出回复。你在底部时，列表会跟随它。"),
     );
 
     streamTimer.current = setInterval(() => {
@@ -272,53 +291,27 @@ export function HeroChat({ lang }: { lang: Lang }) {
 
       const token = tokens[index];
       listRef.current?.data.map(
-        (message) =>
-          message.id === id ? { ...message, text: message.text + token } : message,
+        (message) => (message.id === id ? { ...message, text: message.text + token } : message),
         "auto",
       );
     }, TOKEN_MS);
   }, [addLog, lang, stopStream, tt]);
 
-  const measured = (label: (px: string) => string, plain: string) => {
-    beginEpisode();
-    afterSettle(() => {
-      const w = watch.current;
-      if (w.measured > 0 && w.anchorId) addLog(label(formatPx(w.maxShift)), w.maxShift);
-      else addLog(plain);
-    });
+  const loadOlder = () => {
+    historyOffset.current += HISTORY_PAGE;
+    afterSettle(
+      tt("History", "历史"),
+      (px) => tt(`Loaded ${HISTORY_PAGE} older messages above. Your place moved ${px}.`, `在上方加载了 ${HISTORY_PAGE} 条更早的消息，所读位置移动了 ${px}。`),
+      tt(`Loaded ${HISTORY_PAGE} older messages above.`, `在上方加载了 ${HISTORY_PAGE} 条更早的消息。`),
+    );
+    listRef.current?.data.prepend(conversation(lang, HISTORY_PAGE, 1000 - historyOffset.current));
+    setCount((n) => n + HISTORY_PAGE);
   };
 
-  const loadOlder = useCallback(() => {
-    historyOffset.current += HISTORY_PAGE;
-    const older = conversation(
-      lang,
-      HISTORY_PAGE,
-      1000 - historyOffset.current,
-    );
-
-    measured(
-      (px) =>
-        tt(
-          `Loaded ${HISTORY_PAGE} older messages above. Your place moved ${px} px.`,
-          `在上方加载了 ${HISTORY_PAGE} 条更早的消息。所读位置移动了 ${px} px。`,
-        ),
-      tt(
-        `Loaded ${HISTORY_PAGE} older messages above.`,
-        `在上方加载了 ${HISTORY_PAGE} 条更早的消息。`,
-      ),
-    );
-    listRef.current?.data.prepend(older);
-    setCount((n) => n + HISTORY_PAGE);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, tt]);
-
   const trim = () => {
-    measured(
-      (px) =>
-        tt(
-          `Removed the ${TRIM} oldest messages. Your place moved ${px} px.`,
-          `删除了最早的 ${TRIM} 条消息。所读位置移动了 ${px} px。`,
-        ),
+    afterSettle(
+      tt("Trim", "删除"),
+      (px) => tt(`Removed the ${TRIM} oldest messages. Your place moved ${px}.`, `删除了最早的 ${TRIM} 条消息，所读位置移动了 ${px}。`),
       tt(`Removed the ${TRIM} oldest messages.`, `删除了最早的 ${TRIM} 条消息。`),
     );
     listRef.current?.data.removeFromStart(TRIM);
@@ -326,40 +319,80 @@ export function HeroChat({ lang }: { lang: Lang }) {
   };
 
   const jumpToLatest = () => {
+    // A programmatic scroll is movement the reader asked for.
     lastInputAt.current = performance.now() + 1000;
     listRef.current?.scrollToItem({
       index: "LAST",
       align: "end",
       behavior: "smooth",
-      done: () => addLog(tt("Jumped to the latest message.", "已跳到最新消息。")),
+      done: () => addLog(tt("Jump", "跳转"), tt("Jumped to the latest message.", "已跳到最新消息。")),
     });
   };
 
   // History arrives a moment later, as it would from a server.
+  const loadOlderRef = useRef(loadOlder);
+  loadOlderRef.current = loadOlder;
   const onStartReached = useCallback(() => {
-    window.setTimeout(loadOlder, 350);
-  }, [loadOlder]);
+    window.setTimeout(() => loadOlderRef.current(), 350);
+  }, []);
 
-  // The page's one piece of unprompted motion: a reply streams in once, on
-  // arrival — unless the reader prefers reduced motion.
   useEffect(() => {
-    addLog(tt("Opened on the latest message.", "已定位到最新消息。"));
+    addLog(tt("Open", "打开"), tt("Opened on the latest message.", "已定位到最新消息。"));
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timer = window.setTimeout(startStream, 900);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = autoStream && !reduced ? window.setTimeout(startStream, 900) : undefined;
 
     return () => {
       window.clearTimeout(timer);
       if (streamTimer.current) clearInterval(streamTimer.current);
       streamTimer.current = null;
     };
+    // Once, on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <div className="hero-chat">
-      <div className="thread" ref={frameRef}>
+    <Example
+      lang={lang}
+      actions={
+        <>
+          {has("stream") ? (
+            <button type="button" className="btn btn-filled" onClick={() => (streaming ? stopStream(false) : startStream())}>
+              {streaming ? tt("Stop the reply", "停止回复") : tt("Stream a reply", "流式输出回复")}
+            </button>
+          ) : null}
+          {has("history") ? (
+            <button type="button" className="btn btn-tonal" onClick={loadOlder}>
+              {tt("Load older messages", "加载更早的消息")}
+            </button>
+          ) : null}
+          {has("trim") ? (
+            <button type="button" className="btn btn-tonal" onClick={trim} disabled={count <= TRIM + 6}>
+              {tt(`Remove ${TRIM} oldest`, `删除最早的 ${TRIM} 条`)}
+            </button>
+          ) : null}
+          {has("jump") ? (
+            <button type="button" className="btn btn-outlined" onClick={jumpToLatest}>
+              {tt("Jump to latest", "跳到最新")}
+            </button>
+          ) : null}
+        </>
+      }
+      footer={
+        <section className="event-log" aria-live="polite">
+          <h3>{tt("What the list did", "列表做了什么")}</h3>
+          <ol>
+            {log.map((entry) => (
+              <li key={entry.id}>
+                <span className={entry.measured ? "badge measured" : "badge"}>{entry.badge}</span>
+                {entry.text}
+              </li>
+            ))}
+          </ol>
+        </section>
+      }
+    >
+      <div ref={bodyRef}>
         <SognaVirtualList<Message, null>
           ref={listRef}
           initialData={initial}
@@ -367,57 +400,14 @@ export function HeroChat({ lang }: { lang: Lang }) {
           computeItemKey={({ data }) => data.id}
           itemIdentity={(message) => message.id}
           ItemContent={Bubble}
-          onStartReached={onStartReached}
+          onStartReached={has("history") ? onStartReached : undefined}
           increaseViewportBy={300}
-          className="thread-scroller"
+          className="list-viewport"
           aria-label={tt("Demo conversation", "演示对话")}
           tabIndex={0}
         />
         <div className="place-marker" ref={markerRef} aria-hidden="true" />
       </div>
-
-      <div className="thread-controls">
-        <button
-          type="button"
-          className="button primary"
-          onClick={() => (streaming ? stopStream(false) : startStream())}
-        >
-          {streaming ? tt("Stop the reply", "停止回复") : tt("Stream a reply", "流式输出回复")}
-        </button>
-        <button type="button" className="button" onClick={loadOlder}>
-          {tt("Load older messages", "加载更早的消息")}
-        </button>
-        <button
-          type="button"
-          className="button"
-          onClick={trim}
-          disabled={count <= TRIM + 6}
-        >
-          {tt(`Remove ${TRIM} oldest`, `删除最早的 ${TRIM} 条`)}
-        </button>
-        <button type="button" className="button" onClick={jumpToLatest}>
-          {tt("Jump to latest", "跳到最新")}
-        </button>
-      </div>
-
-      <p className="thread-hint">
-        <span className="swatch" aria-hidden="true" />
-        {tt(
-          "Scroll up while a reply streams. The highlighted message is your place; watch it stay put.",
-          "在回复输出时向上滚动。高亮的就是你正在读的位置，看看它会不会动。",
-        )}
-      </p>
-
-      <section className="recorder" aria-live="polite" aria-label={tt("What the list did", "列表做了什么")}>
-        <h2 className="recorder-title">{tt("What the list just did", "列表刚刚做了什么")}</h2>
-        <ol>
-          {log.map((entry) => (
-            <li key={entry.id} className={entry.shift !== undefined ? "measured" : undefined}>
-              {entry.text}
-            </li>
-          ))}
-        </ol>
-      </section>
-    </div>
+    </Example>
   );
 }

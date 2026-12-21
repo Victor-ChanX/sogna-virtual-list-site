@@ -1,71 +1,68 @@
 # sogna-virtual-list-site
 
-The bilingual (English / 中文) demo site for
+The bilingual (English / 中文) demo and documentation site for
 [`sogna-virtual-list`](https://github.com/Victor-ChanX/sogna-virtual-list).
 
-It shows the library working rather than documenting it: the API reference is
-the library's README, and the site links there instead of keeping a second
-copy that drifts.
+A classic documentation layout — app bar, navigation drawer, content — in the
+style of the TanStack Virtual and react-window sites: every example page is a
+title, a short explanation, a live example, and the code behind it.
 
-- **Hero:** a live chat thread. A highlighter marks the message the reader is
-  looking at, and a log records what the list did — streaming a reply,
-  loading older messages, trimming — with the measured movement of that
-  message in pixels. Movement is sampled every animation frame, ignoring
-  frames where the reader is scrolling or pinned to the bottom.
-- **Scenarios:** a short bottom-up conversation, sticky day separators, a list
-  inside a scrolling panel (`customScrollParent`), and a smooth jump across a
-  thousand messages that stops when the reader takes over.
+## Design
 
-Built with Next.js (App Router) as a fully static export.
+- **Material Design 3** for color, shape and components. The color roles are
+  generated with Google's `@material/material-color-utilities`
+  (`SchemeTonalSpot`, seed `#4F6BED`), light and dark, in
+  `src/styles/tokens.css`. Buttons, the segmented language switch, the
+  navigation drawer and cards follow the M3 specs.
+- **Apple Human Interface Guidelines** for type and touch: the platform's
+  system font (SF Pro on Apple devices, Roboto on Android), the M3 type scale,
+  and 44–48 px hit targets on touch screens.
+- **One accent with a meaning:** tertiary container marks the message the
+  reader is looking at in the chat examples; nothing else uses it.
 
-## Structure
+## What is on it
 
-Each language is its own statically generated page with its own root layout,
-so the exported HTML is fully translated and carries the right `<html lang>`.
+| Page | Shows |
+| --- | --- |
+| Introduction | A live chat: stream a reply, load history, trim. A log measures, every frame, how far the reader's place moved. |
+| API reference | The README from the installed npm package, rendered at build time, with an "On this page" rail. |
+| Chat behavior | Streaming replies, loading history, trimming old messages, short bottom-up conversations. |
+| Layout | Day separators, scrolling with the page, a list inside a panel. |
+| Navigation and scale | Jumping to a message, ten thousand messages. |
 
-```
-app/
-├── (en)/layout.tsx, page.tsx    → /
-├── (zh)/layout.tsx, zh/page.tsx → /zh/
-├── not-found.tsx                → 404 (carries its own html shell)
-└── globals.css
-
-components/
-├── HomePage.tsx    → the page: hero, scenarios, "is it right for you"
-├── HeroChat.tsx    → the hero demo, highlighter and log
-├── Scenarios.tsx   → the four smaller demos
-├── Bubble.tsx      → one chat message
-└── CodeBlock.tsx   → code with a copy button
-
-lib/
-├── conversation.ts → the demo conversation (EN / 中文) and the streamed reply
-├── i18n.ts         → t(lang, en, zh), links, the deploy base path
-└── fonts.ts        → Schibsted Grotesk (Latin); Chinese uses the system font
-```
+The API reference and the version chip read from
+`node_modules/sogna-virtual-list`, so the site never describes a different
+version from the one it runs.
 
 ## Develop
+
+Requires Node.js 22.22 or newer.
 
 ```bash
 npm install
 npm run dev        # http://localhost:5184
 npm run typecheck
-npm run build      # static export into out/
+npm run build      # static files in dist/
+npm run preview    # serve dist/ at http://localhost:5185
 ```
 
-The library comes from npm (`sogna-virtual-list@^0.4.1`), so the site builds
-on its own. To try unreleased library changes, run `npm pack` in the library
-and install the tarball here temporarily.
+```
+src/
+├── main.tsx, App.tsx   → router, app bar, navigation drawer, pager
+├── content.tsx         → every page: sections, titles, text, code
+├── ApiPage.tsx         → README → HTML (marked + sugar-high), loaded on demand
+├── components/         → ChatDemo, the other demos, Example frame, CodeBlock
+├── lib/                → conversation data, i18n helpers, library version
+└── styles/             → tokens.css (M3 roles), app.css
+```
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages
-on every push to `master`. Pages serves a project site under
-`/<repository>/`; the workflow passes that prefix to the build as
-`NEXT_PUBLIC_BASE_PATH`. To reproduce the deployed build locally:
+The build is a static single-page app in `dist/`. Every route is rendered on
+the client, so the host has to serve `index.html` for unknown paths.
+Cloudflare Pages does this automatically when the build contains no
+`404.html`:
 
-```bash
-NEXT_PUBLIC_BASE_PATH=/sogna-virtual-list-site npm run build
-```
-
-One-time setup in the repository: **Settings → Pages → Source: GitHub
-Actions**.
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `NODE_VERSION=22`
